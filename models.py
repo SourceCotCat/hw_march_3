@@ -6,7 +6,7 @@ from datetime import datetime
 class Base(DeclarativeBase):
     pass
 
-
+    
 class Advertisement(Base):
     __tablename__ = 'advertisements'
 

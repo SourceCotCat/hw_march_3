@@ -5,7 +5,7 @@ from database import init_db, AsyncSessionLocal
 from models import Advertisement
 
 
-# ── helpers ──────────────────────────────────────────────────────────────────
+
 
 def json_response(data, status=200):
     return web.Response(
@@ -28,7 +28,7 @@ async def get_ad_or_404(session, ad_id: int) -> Advertisement:
     return ad
 
 
-# ── handlers ─────────────────────────────────────────────────────────────────
+
 
 async def create_advertisement(request: web.Request) -> web.Response:
     """POST /api/advertisements — создать объявление."""
@@ -103,7 +103,7 @@ async def get_all_advertisements(request: web.Request) -> web.Response:
         return json_response([ad.to_dict() for ad in ads])
 
 
-# ── app factory ───────────────────────────────────────────────────────────────
+
 
 async def on_startup(app: web.Application):
     await init_db()
